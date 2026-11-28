@@ -14,7 +14,7 @@ FEATURES = {
   notes="First release: 160 puzzles across 9 Worlds, a Daily Puzzle and the Studio. Sweet dreams!",
   body="""Every Plop moves at once.
 
-PLOP! is a cozy sliding puzzle about sleepy little jellies. Swipe up, down, left or right and every Plop on the board slides at the same time until something stops it. Guide each one to its matching nest and tuck them all in for a nap.
+PLOP! is a cozy sliding puzzle about sleepy little jellies. Swipe up, down, left or right and every awake Plop tries to take one step in that direction. Guide each one to its matching nest and tuck them all in for a nap.
 
 One swipe, many possibilities. Think a few moves ahead, watch how the Plops bump into each other, and find the neat route.
 
@@ -50,7 +50,7 @@ Sweet dreams!"""),
   notes="Erste Version: 160 Rätsel in 9 Welten, ein Tagesrätsel und das Studio. Süße Träume!",
   body="""Alle Plops bewegen sich zugleich.
 
-PLOP! ist ein gemütliches Schieberätsel mit verschlafenen kleinen Glibberwesen. Wische nach oben, unten, links oder rechts – und jeder Plop auf dem Spielfeld rutscht gleichzeitig los, bis ihn etwas aufhält. Bring jeden in sein passendes Nest und deck sie alle für ein Nickerchen zu.
+PLOP! ist ein gemütliches Schieberätsel mit verschlafenen kleinen Glibberwesen. Wische nach oben, unten, links oder rechts – und jeder wache Plop versucht, ein Feld in diese Richtung zu ziehen. Bring jeden in sein passendes Nest und deck sie alle für ein Nickerchen zu.
 
 Ein Wisch, viele Möglichkeiten. Denk ein paar Züge voraus, beobachte, wie die Plops aneinanderstoßen, und finde den eleganten Weg.
 
@@ -86,7 +86,7 @@ Süße Träume!"""),
   notes="Première version : 160 puzzles dans 9 mondes, un puzzle du jour et le Studio. Fais de beaux rêves !",
   body="""Tous les Plops bougent ensemble.
 
-PLOP! est un puzzle glissant tout doux peuplé de petites gelées endormies. Balaie vers le haut, le bas, la gauche ou la droite : chaque Plop du plateau glisse en même temps jusqu'à ce que quelque chose l'arrête. Guide chacun vers le nid qui lui correspond et borde-les tous pour la sieste.
+PLOP! est un puzzle glissant tout doux peuplé de petites gelées endormies. Balaie vers le haut, le bas, la gauche ou la droite : chaque Plop éveillé tente d’avancer d’une case dans cette direction. Guide chacun vers le nid qui lui correspond et borde-les tous pour la sieste.
 
 Un geste, mille possibilités. Réfléchis quelques coups à l'avance, regarde les Plops se cogner les uns aux autres et trouve le chemin le plus élégant.
 
@@ -122,7 +122,7 @@ Fais de beaux rêves !"""),
   notes="Primera versión: 160 puzles en 9 mundos, un puzle diario y el Estudio. ¡Dulces sueños!",
   body="""Todos los Plops se mueven a la vez.
 
-PLOP! es un puzle de deslizar, tranquilo y acogedor, protagonizado por gelatinas dormilonas. Desliza hacia arriba, abajo, izquierda o derecha y todos los Plops del tablero se deslizan al mismo tiempo hasta que algo los detiene. Lleva a cada uno a su nido y arrópalos para la siesta.
+PLOP! es un puzle de deslizar, tranquilo y acogedor, protagonizado por gelatinas dormilonas. Desliza hacia arriba, abajo, izquierda o derecha y cada Plop despierto intenta avanzar una casilla en esa dirección. Lleva a cada uno a su nido y arrópalos para la siesta.
 
 Un desliz, mil posibilidades. Piensa unos movimientos por adelantado, observa cómo chocan los Plops entre sí y encuentra la ruta más limpia.
 
@@ -158,7 +158,7 @@ CALMA POR DISEÑO
   notes="Prima versione: 160 puzzle in 9 mondi, un puzzle del giorno e lo Studio. Sogni d'oro!",
   body="""Tutti i Plop si muovono insieme.
 
-PLOP! è un rompicapo a scorrimento rilassante con piccole gelatine assonnate. Scorri verso l'alto, il basso, sinistra o destra e ogni Plop sul tabellone scivola nello stesso momento finché qualcosa non lo ferma. Porta ciascuno nel suo nido e rimboccagli le coperte per un pisolino.
+PLOP! è un rompicapo a scorrimento rilassante con piccole gelatine assonnate. Scorri verso l'alto, il basso, sinistra o destra e ogni Plop sveglio prova ad avanzare di una casella in quella direzione. Porta ciascuno nel suo nido e rimboccagli le coperte per un pisolino.
 
 Uno swipe, mille possibilità. Pensa qualche mossa in anticipo, guarda come i Plop si urtano tra loro e trova il percorso più pulito.
 
@@ -194,7 +194,7 @@ Sogni d'oro!"""),
   notes="Primeira versão: 160 quebra-cabeças em 9 mundos, um Desafio Diário e o Estúdio. Bons sonhos!",
   body="""Todos os Plops se movem juntos.
 
-PLOP! é um quebra-cabeça de deslizar, fofo e tranquilo, com gelatinas sonolentas. Deslize para cima, para baixo, para a esquerda ou para a direita e todos os Plops do tabuleiro deslizam ao mesmo tempo até algo os parar. Leve cada um ao ninho certo e coloque todos para tirar uma soneca.
+PLOP! é um quebra-cabeça de deslizar, fofo e tranquilo, com gelatinas sonolentas. Deslize para cima, para baixo, para a esquerda ou para a direita e cada Plop acordado tenta avançar uma casa nessa direção. Leve cada um ao ninho certo e coloque todos para tirar uma soneca.
 
 Um deslize, muitas possibilidades. Pense alguns movimentos à frente, veja como os Plops esbarram uns nos outros e encontre o caminho mais esperto.
 
@@ -230,7 +230,7 @@ Bons sonhos!"""),
   notes="Первый выпуск: 160 головоломок в 9 мирах, головоломка дня и Студия. Сладких снов!",
   body="""Все Плопы двигаются разом.
 
-PLOP! — уютная головоломка о сонных маленьких желешках. Свайпни вверх, вниз, влево или вправо — и все Плопы на поле одновременно скользят, пока что-нибудь их не остановит. Отведи каждого в его гнёздышко и уложи всех спать.
+PLOP! — уютная головоломка о сонных маленьких желешках. Свайпни вверх, вниз, влево или вправо — и каждый бодрствующий Плоп пытается сделать один шаг в этом направлении. Отведи каждого в его гнёздышко и уложи всех спать.
 
 Один свайп, много возможностей. Думай на пару ходов вперёд, смотри, как Плопы толкают друг друга, и находи красивое решение.
 
@@ -266,7 +266,7 @@ PLOP! — уютная головоломка о сонных маленьких
   notes="Перший випуск: 160 головоломок у 9 світах, головоломка дня і Студія. Солодких снів!",
   body="""Усі Плопи рухаються разом.
 
-PLOP! — затишна головоломка про сонних маленьких желейок. Свайпни вгору, вниз, ліворуч або праворуч — і всі Плопи на полі одночасно ковзають, доки щось їх не зупинить. Відведи кожного до його гніздечка й вклади всіх спати.
+PLOP! — затишна головоломка про сонних маленьких желейок. Свайпни вгору, вниз, ліворуч або праворуч — і кожен Плоп, який ще не спить, намагається зробити один крок у цьому напрямку. Відведи кожного до його гніздечка й вклади всіх спати.
 
 Один свайп, безліч можливостей. Думай на кілька ходів наперед, стеж, як Плопи штовхають одне одного, і знаходь красивий шлях.
 
