@@ -1,5 +1,7 @@
 # CLAUDE.md — PLOP! (Sleepy Puzzle)
 
+Studio display brand is **mun&chies studio**. For release and branding work, read [Documentation/PRELAUNCH_MASTER_HANDOFF.md](Documentation/PRELAUNCH_MASTER_HANDOFF.md).
+
 Shared guidance for Claude Code, Codex, and other contributors. Start with
 [PROJECT_STATE.md](PROJECT_STATE.md) for the verified handoff, then use
 [ARCHITECTURE.md](ARCHITECTURE.md) and the [development log](DEVELOPMENT_LOG.md).

@@ -1,5 +1,7 @@
 # PLOP! development
 
+Use **mun&chies studio** verbatim in visible branding. Use `munchies-studio` for new technical paths and slugs requiring ASCII-safe punctuation. Preserve the existing YouTube channel name.
+
 Read [PROJECT_STATE.md](PROJECT_STATE.md) before changing the project. Use
 [CLAUDE.md](CLAUDE.md) for the shared engineering conventions, exact Unity version,
 mounted volume paths, and build commands. [ARCHITECTURE.md](ARCHITECTURE.md)

@@ -40,7 +40,7 @@ FEATURES
 
 Little Plops. Big Puzzles.
 
-Follow Munchies for PLOP! updates, gameplay and behind-the-scenes development.
+Follow Munchies on YouTube for PLOP! gameplay and development updates from mun&chies studio.
 
 The cinematic introduction is stylized promotional artwork. Gameplay sequences are captured from the actual game.
 
@@ -60,7 +60,7 @@ The cinematic introduction is stylized promotional artwork. Gameplay sequences a
 
 ## Tags
 
-`PLOP game, PLOP Sleepy Puzzle, Sleepy Puzzle, PLOP official trailer, puzzle game, mobile puzzle game, cozy game, cozy gaming, logic puzzle, indie game, indie mobile game, cute puzzle game, relaxing puzzle game, brain teaser, swipe puzzle, jelly game, puzzle gameplay, mobile gaming, puzzle game trailer, indie game trailer, Munchies`
+`PLOP game, PLOP Sleepy Puzzle, Sleepy Puzzle, PLOP official trailer, puzzle game, mobile puzzle game, cozy game, cozy gaming, logic puzzle, indie game, indie mobile game, cute puzzle game, relaxing puzzle game, brain teaser, swipe puzzle, jelly game, puzzle gameplay, mobile gaming, puzzle game trailer, indie game trailer, mun&chies studio`
 
 Every tag in the brief describes the video accurately, so none was removed. There are no competitor names and no trending terms.
 

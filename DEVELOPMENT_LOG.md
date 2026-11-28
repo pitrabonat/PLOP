@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-11-28 · Pre-launch studio identity
+
+Used **mun&chies studio** for the Settings credit, privacy draft, trailer copy, and local launch infrastructure. See [the pre-launch handoff](Documentation/PRELAUNCH_MASTER_HANDOFF.md).
+
 Previous Unity scaffold, gameplay and visual foundation milestones are recorded
 in the [historical development log](Documentation/DEVELOPMENT_LOG.md).
 

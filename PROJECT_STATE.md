@@ -1,5 +1,7 @@
 # PLOP! project state
 
+**Pre-launch brand correction · 2026-11-28.** The official brand is **mun&chies studio**. See [the current pre-launch handoff](Documentation/PRELAUNCH_MASTER_HANDOFF.md) for the Settings credit, local studio site, release package, and validation. Earlier sprint records below are historical.
+
 **Final Sprint 04/06 · AdMob integration, monetization architecture, privacy and ad QA**
 
 - Branch `sprint/04-monetization`. Read [Documentation/FINAL_SPRINT_04_HANDOFF.md](Documentation/FINAL_SPRINT_04_HANDOFF.md) first; the details are in `Documentation/Monetization/`.

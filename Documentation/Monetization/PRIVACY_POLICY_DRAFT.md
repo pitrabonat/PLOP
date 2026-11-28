@@ -5,6 +5,8 @@
 > **A. ads disabled** (the current shipping default) and **B. ads enabled** (Google AdMob, only after the
 > publisher approves production). Publish only the version that matches the build that ships.
 
+**Studio brand:** mun&chies studio
+
 **Developer / publisher:** [PUBLISHER LEGAL NAME]
 **Contact:** [PUBLISHER CONTACT EMAIL]
 **Postal address (if required in your region):** [ADDRESS]

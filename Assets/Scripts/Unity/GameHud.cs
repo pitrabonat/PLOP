@@ -787,6 +787,9 @@ namespace Plop.Presentation
                     ModalInteracted?.Invoke();
                     RestoreDefaultsClicked?.Invoke();
                 }, new Vector2(0.5f, 1f), fontSize: HudTheme.Control);
+            var studioCredit = MakeText(panel, "Studio credit", HudTheme.Caption, FontStyle.Bold,
+                HudTheme.SecondaryText, new Vector2(0.5f, 0f), new Vector2(0, 29), new Vector2(600, 42));
+            Loc.SetRaw(studioCredit, "mun&chies studio");
             BuildPrivacyRow(panel);
             _settings.gameObject.SetActive(false);
         }
