@@ -9,6 +9,8 @@ ROOT = "/Volumes/PLOP_DEV/Marketing/FinalSprint03"
 S = os.path.dirname(os.path.abspath(__file__))
 LIMITS_GP = {"title": 30, "short": 80, "body": 4000, "notes": 500}
 LIMITS_AS = {"title": 30, "subtitle": 30, "promo": 170, "body": 4000, "notes": 4000}
+STUDIO = "mun&chies studio"
+STUDIO_CREDIT = f"Studio display credit: **{STUDIO}**. Confirm the eligible publisher’s account fields separately."
 REVIEW = "AI-drafted. NATIVE-SPEAKER REVIEW REQUIRED before upload."
 NAMES = {"en": "English", "de": "German", "fr": "French", "es": "Spanish", "it": "Italian", "pt-BR": "Portuguese (Brazil)", "ru": "Russian", "uk": "Ukrainian"}
 PLAY_CODES = {"en": "en-US", "de": "de-DE", "fr": "fr-FR", "es": "es-ES", "it": "it-IT", "pt-BR": "pt-BR", "ru": "ru-RU", "uk": "uk"}
@@ -43,6 +45,8 @@ for lang, f in FEATURES.items():
 
 Status: {'DRAFT — AWAITING OWNER APPROVAL' if lang == 'en' else 'DRAFT — ' + REVIEW}
 
+{STUDIO_CREDIT}
+
 {flag}## App name ({gp[0]}/30)
 {f['title']}
 
@@ -58,6 +62,8 @@ Status: {'DRAFT — AWAITING OWNER APPROVAL' if lang == 'en' else 'DRAFT — ' +
     open(f"{d}/AppStore_{lang}.md", "w").write(f"""# PLOP! — App Store listing · {NAMES[lang]} ({APPLE_CODES[lang]})
 
 Status: {'DRAFT — AWAITING OWNER APPROVAL' if lang == 'en' else 'DRAFT — ' + REVIEW}
+
+{STUDIO_CREDIT}
 
 {flag}## Name ({asn[0]}/30)
 {f['title']}
@@ -79,7 +85,7 @@ Status: {'DRAFT — AWAITING OWNER APPROVAL' if lang == 'en' else 'DRAFT — ' +
 """)
     json.dump({"googlePlay": {"title": f["title"], "shortDescription": f["short"], "fullDescription": f["body"], "releaseNotes": f["notes"]},
                "appStore": {"name": f["title"], "subtitle": f["subtitle"], "promotionalText": f["promo"], "keywords": ks, "description": f["body"], "whatsNew": f["notes"]},
-               "status": "DRAFT", "review": "owner" if lang == "en" else "native speaker + owner"}, open(f"{d}/listing_{lang}.json", "w"), ensure_ascii=False, indent=1)
+               "studioDisplayName": STUDIO, "status": "DRAFT", "review": "owner" if lang == "en" else "native speaker + owner"}, open(f"{d}/listing_{lang}.json", "w"), ensure_ascii=False, indent=1)
 
 # English masters also beside the store assets
 shutil.copyfile(f"{ROOT}/08_Localization/StoreDescriptions/en/GooglePlay_en.md", f"{ROOT}/06_StoreAssets/GooglePlay/Listing_GooglePlay_en.md")
@@ -97,7 +103,7 @@ open(f"{d}/screenshot_captions_all.tsv", "w").write("key\t" + "\t".join(l for l 
 
 # 3. launch announcements (drafts — nothing is posted)
 d = f"{ROOT}/07_SocialMedia/Captions"; os.makedirs(d, exist_ok=True)
-lines = ["# PLOP! — launch announcement drafts", "", "Status: **DRAFT — AWAITING OWNER APPROVAL. Nothing has been posted.** Fill the `{placeholders}` at launch. Non-English versions: " + REVIEW, ""]
+lines = ["# PLOP! — launch announcement drafts", "", STUDIO, "", "Status: **DRAFT — AWAITING OWNER APPROVAL. Nothing has been posted.** Fill the `{placeholders}` at launch. Non-English versions: " + REVIEW, ""]
 for lang, a in ANNOUNCE.items():
     lines += [f"## {NAMES[lang]}", ""]
     for k, v in a.items(): lines += [f"**{k}**", "", v, ""]
