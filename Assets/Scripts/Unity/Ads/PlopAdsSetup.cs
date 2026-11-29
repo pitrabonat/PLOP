@@ -12,17 +12,19 @@ namespace Plop.Presentation
     /// </summary>
     public static class PlopAdsSetup
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         public const string DebugPreference = "plop.debug.ads";
+#endif
 
         public static AdConfiguration BuildConfiguration()
         {
             var config = AdConfiguration.Default;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
 #if PLOP_ADS_TEST
             config.Mode = AdMode.Test;
 #elif PLOP_ADS_MOCK
             config.Mode = AdMode.Mock;
 #endif
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
             switch (PlayerPrefs.GetString(DebugPreference, ""))
             {
                 case "off": config.Mode = AdMode.Disabled; break;

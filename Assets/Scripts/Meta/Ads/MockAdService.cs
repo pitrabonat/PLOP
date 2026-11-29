@@ -1,3 +1,4 @@
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || !UNITY_5_3_OR_NEWER
 using System;
 using System.Collections.Generic;
 
@@ -134,3 +135,4 @@ namespace Plop.Meta.Ads
         }
     }
 }
+#endif

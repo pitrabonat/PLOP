@@ -20,7 +20,12 @@ namespace Plop.Meta.Ads
             switch (mode)
             {
                 case AdMode.Mock:
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || !UNITY_5_3_OR_NEWER
                     return new MockAdService();
+#else
+                    note = "mock ads are unavailable in release players";
+                    return new DisabledAdService();
+#endif
                 case AdMode.Test:
                 case AdMode.Production:
                     if (SdkFactory == null) { note = "ad SDK not available on this platform"; return new DisabledAdService(); }
