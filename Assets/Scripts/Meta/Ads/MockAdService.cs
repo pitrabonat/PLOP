@@ -105,6 +105,16 @@ namespace Plop.Meta.Ads
             if (rewarded && RewardAfterClose) { earned?.Invoke(); if (DuplicateCallbacks) earned?.Invoke(); }
         }
 
+        public void AbandonPresentation()
+        {
+            if (!IsShowing) return;
+            var finished = _pendingFinished;
+            _pendingEarned = null;
+            _pendingFinished = null;
+            IsShowing = false;
+            finished?.Invoke(AdShowOutcome.FailedToShow);
+        }
+
         /// <summary>The last mute state the game passed before a presentation.</summary>
         public bool Muted { get; private set; }
 

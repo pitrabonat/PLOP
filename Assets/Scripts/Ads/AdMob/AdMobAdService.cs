@@ -26,6 +26,7 @@ namespace Plop.Ads.AdMob
         /// <summary>Loaded ads expire after an hour (official guidance); older ones are dropped and reloaded.</summary>
         private const float MaxAdAgeSeconds = 55 * 60;
         private Action<bool> _initDone;
+        private Action<AdShowOutcome> _completePresentation;
 
         public AdMobAdService(AdConfiguration config, AdMode mode)
         {
@@ -42,7 +43,7 @@ namespace Plop.Ads.AdMob
 
         public AdMode Mode => _mode;
         public bool Initialized { get; private set; }
-        public bool IsShowing { get; private set; }
+        public bool IsShowing => _completePresentation != null;
         public bool CanRequestAds => _sdkInitialized && !_disposed && SafeCanRequestAds();
         public bool PrivacyOptionsRequired
         {
@@ -179,18 +180,22 @@ namespace Plop.Ads.AdMob
             if (IsShowing || !IsReady(AdFormat.Interstitial)) return false;
             var ad = _interstitial;
             _interstitial = null; // single use
-            var once = new Once(finished);
-            ad.OnAdFullScreenContentOpened += () => OnMain(() => opened?.Invoke());
-            ad.OnAdFullScreenContentClosed += () => OnMain(() => { IsShowing = false; ad.Destroy(); once.Fire(AdShowOutcome.Closed); });
-            ad.OnAdFullScreenContentFailed += error => OnMain(() => { IsShowing = false; ad.Destroy(); Log("show", AdFormat.Interstitial, error); once.Fire(AdShowOutcome.FailedToShow); });
-            IsShowing = true;
+            var complete = BeginPresentation(ad.Destroy, finished);
+            ad.OnAdFullScreenContentOpened += () => OnMain(() =>
+            {
+                if (_completePresentation == complete) opened?.Invoke();
+            });
+            ad.OnAdFullScreenContentClosed += () => OnMain(() => complete(AdShowOutcome.Closed));
+            ad.OnAdFullScreenContentFailed += error => OnMain(() =>
+            {
+                Log("show", AdFormat.Interstitial, error);
+                complete(AdShowOutcome.FailedToShow);
+            });
             try { ad.Show(); }
             catch (Exception e)
             {
-                IsShowing = false;
-                ad.Destroy();
                 Debug.LogWarning("[PLOP][Ads] show threw " + e.GetType().Name);
-                once.Fire(AdShowOutcome.FailedToShow);
+                complete(AdShowOutcome.FailedToShow);
             }
             return true;
         }
@@ -200,30 +205,60 @@ namespace Plop.Ads.AdMob
             if (IsShowing || !IsReady(AdFormat.Rewarded)) return false;
             var ad = _rewarded;
             _rewarded = null;
-            var once = new Once(finished);
             bool rewardSeen = false;
-            ad.OnAdFullScreenContentOpened += () => OnMain(() => opened?.Invoke());
-            ad.OnAdFullScreenContentClosed += () => OnMain(() => { IsShowing = false; ad.Destroy(); once.Fire(AdShowOutcome.Closed); });
-            ad.OnAdFullScreenContentFailed += error => OnMain(() => { IsShowing = false; ad.Destroy(); Log("show", AdFormat.Rewarded, error); once.Fire(AdShowOutcome.FailedToShow); });
-            IsShowing = true;
+            bool failed = false;
+            var complete = BeginPresentation(ad.Destroy, outcome =>
+            {
+                failed = outcome == AdShowOutcome.FailedToShow;
+                finished?.Invoke(outcome);
+            });
+            ad.OnAdFullScreenContentOpened += () => OnMain(() =>
+            {
+                if (_completePresentation == complete) opened?.Invoke();
+            });
+            ad.OnAdFullScreenContentClosed += () => OnMain(() => complete(AdShowOutcome.Closed));
+            ad.OnAdFullScreenContentFailed += error => OnMain(() =>
+            {
+                Log("show", AdFormat.Rewarded, error);
+                // Android can report this timeout while its reward screen is visible. Keep the SDK
+                // ad alive for a real reward or close callback. The foreground watchdog bounds the wait.
+                if (!_ios && error?.GetCode() == 0 && error.GetMessage() == "Timeout for show call succeed.")
+                    return;
+                complete(AdShowOutcome.FailedToShow);
+            });
             try
             {
                 ad.Show(reward => OnMain(() =>
                 {
-                    if (rewardSeen) return; // the reward event pays once per presentation
+                    if (_disposed || failed || rewardSeen) return;
                     rewardSeen = true;
                     earned?.Invoke();
                 }));
             }
             catch (Exception e)
             {
-                IsShowing = false;
-                ad.Destroy();
                 Debug.LogWarning("[PLOP][Ads] show threw " + e.GetType().Name);
-                once.Fire(AdShowOutcome.FailedToShow);
+                complete(AdShowOutcome.FailedToShow);
             }
             return true;
         }
+
+        private Action<AdShowOutcome> BeginPresentation(Action destroy, Action<AdShowOutcome> finished)
+        {
+            Action<AdShowOutcome> complete = null;
+            complete = outcome =>
+            {
+                if (_completePresentation != complete) return;
+                _completePresentation = null;
+                try { destroy(); }
+                catch (Exception e) { Debug.LogWarning("[PLOP][Ads] cleanup threw " + e.GetType().Name); }
+                finished?.Invoke(outcome);
+            };
+            _completePresentation = complete;
+            return complete;
+        }
+
+        public void AbandonPresentation() => _completePresentation?.Invoke(AdShowOutcome.FailedToShow);
 
         public void SetMuted(bool muted)
         {
@@ -241,6 +276,7 @@ namespace Plop.Ads.AdMob
         public void Dispose()
         {
             _disposed = true;
+            AbandonPresentation();
             DestroyInterstitial();
             DestroyRewarded();
         }
@@ -258,18 +294,5 @@ namespace Plop.Ads.AdMob
 
         private void Log(string what, AdFormat format, AdError error) =>
             Debug.Log("[PLOP][Ads] " + what + " " + format + " failed" + (error != null ? ": " + error.GetCode() + " " + error.GetMessage() : ""));
-
-        /// <summary>Guarantees a single completion callback even if the SDK reports both close and failure.</summary>
-        private sealed class Once
-        {
-            private Action<AdShowOutcome> _callback;
-            public Once(Action<AdShowOutcome> callback) { _callback = callback; }
-            public void Fire(AdShowOutcome outcome)
-            {
-                var c = _callback;
-                _callback = null;
-                c?.Invoke(outcome);
-            }
-        }
     }
 }

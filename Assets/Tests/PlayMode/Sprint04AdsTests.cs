@@ -337,6 +337,28 @@ namespace Plop.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator BonusDust_WatchdogReleasesTheAdWithoutPaying()
+        {
+            Create(10, 0, m => m.Manual = true);
+            yield return Frames();
+            Assert.IsTrue(_ads.ShowRewardedDust(DateTime.Now, _ => { }));
+            Assert.IsTrue(_mock.IsShowing);
+
+            _ads.Tick(PlopAds.WatchdogSeconds + 1f, false, false);
+            _mock.Finish();
+            _ads.Tick(PlopAds.LateRewardGraceSeconds + 0.1f, false, false);
+
+            Assert.IsFalse(_mock.IsShowing);
+            Assert.IsFalse(_ads.IsPresenting);
+            Assert.IsFalse(Audio.SuspendedForAd);
+            Assert.AreEqual(0, _controller.Wallet.Balance);
+
+            _mock.Manual = false;
+            Assert.IsTrue(_ads.ShowRewardedDust(DateTime.Now, _ => { }));
+            Assert.AreEqual(_ads.Config.RewardedDustAmount, _controller.Wallet.Balance);
+        }
+
+        [UnityTest]
         public IEnumerator BonusDust_CardDeclinedWithNoThanksOrBack()
         {
             Create(10, 0);

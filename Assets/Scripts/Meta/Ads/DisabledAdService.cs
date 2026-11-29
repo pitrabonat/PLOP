@@ -22,6 +22,7 @@ namespace Plop.Meta.Ads
         public bool ShowInterstitial(Action opened, Action<AdShowOutcome> finished) => false;
         public bool ShowRewarded(Action opened, Action earned, Action<AdShowOutcome> finished) => false;
         public void ShowPrivacyOptions(Action done) => done?.Invoke();
+        public void AbandonPresentation() { }
         public void SetMuted(bool muted) { }
         public void Dispose() { }
     }

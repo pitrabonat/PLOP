@@ -111,6 +111,7 @@ namespace Plop.Presentation
                 if (_presentingForeground > WatchdogSeconds)
                 {
                     Debug.LogWarning("[PLOP][Ads] No callback from the ad SDK; continuing without it.");
+                    Service.AbandonPresentation();
                     FinishPresentation(AdShowOutcome.FailedToShow);
                 }
             }

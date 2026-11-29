@@ -43,6 +43,9 @@ namespace Plop.Meta.Ads
         /// </summary>
         bool ShowRewarded(Action opened, Action earned, Action<AdShowOutcome> finished);
 
+        /// <summary>Releases an unfinished presentation when the game watchdog expires.</summary>
+        void AbandonPresentation();
+
         /// <summary>Shows the consent SDK's privacy options form (Settings ▸ Privacy Choices).</summary>
         void ShowPrivacyOptions(Action done);
 
