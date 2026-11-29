@@ -41,11 +41,11 @@ MonoBehaviour:
     swiftPackageManagerEnabled:
       value: 1
     allowEmptyPodfileGeneration:
-      value: 1
+      value: 0
     podfileGenerationEnabled:
-      value: 1
+      value: 0
     cocoapodsIntegrationMethod:
-      value: 2
+      value: 0
     podToolExecutionViaShellEnabled:
       value: 1
     podToolShellExecutionSetLang:
