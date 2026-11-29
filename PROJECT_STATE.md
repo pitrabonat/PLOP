@@ -1,6 +1,6 @@
 # PLOP! project state
 
-**Pre-launch brand correction · 2026-11-28.** The official brand is **mun&chies studio**. See [the current pre-launch handoff](Documentation/PRELAUNCH_MASTER_HANDOFF.md) for the Settings credit, local studio site, release package, and validation. Earlier sprint records below are historical.
+**Pre-launch · 2026-11-29.** The official brand is **mun&chies studio**. See [the current pre-launch handoff](Documentation/PRELAUNCH_MASTER_HANDOFF.md) for the Settings credit, local studio site, release package, and validation. The branded Android APKs and AAB were generated, the ads-disabled iOS Xcode export compiled unsigned, and both test platforms paid one 15-Dream-Dust reward in simulator or emulator. The patched Android retest retained the reward after relaunch. Signing, physical-device QA and publisher review are open. Earlier sprint records below are historical.
 
 **Final Sprint 04/06 · AdMob integration, monetization architecture, privacy and ad QA**
 
