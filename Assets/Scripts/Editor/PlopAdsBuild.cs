@@ -44,8 +44,7 @@ namespace Plop.EditorTools
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();
-            Debug.Log("[PLOP][Ads] AdMob settings: Android " + so.FindProperty("adMobAndroidAppId").stringValue +
-                      ", iOS " + so.FindProperty("adMobIOSAppId").stringValue + " (Google sample IDs unless the publisher set their own)");
+            Debug.Log("[PLOP][Ads] AdMob app settings checked for Android and iOS.");
         }
 
         static void SetIfEmptyOrSample(SerializedObject so, string field, string sample)
@@ -105,7 +104,7 @@ namespace Plop.EditorTools
             BuildAdsDisabledBundle();
         }
 
-        /// iOS Simulator Xcode project with Google test ads (CocoaPods dependencies are resolved by EDM if available).
+        /// iOS Simulator Xcode project with Google test ads and Swift Package Manager dependencies.
         [MenuItem("PLOP/Build/Sprint 04/iOS Xcode Project (Simulator, Test Ads)")]
         public static void ExportAdsIOSSimulator()
         {
