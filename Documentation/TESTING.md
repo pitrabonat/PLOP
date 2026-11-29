@@ -1,6 +1,6 @@
 # Testing
 
-**Pre-launch, 2026-11-28.** The engine-free suite passed 225/225. For prior Unity and ad QA, see [DEVICE_QA.md](Monetization/DEVICE_QA.md) and [the current handoff](PRELAUNCH_MASTER_HANDOFF.md).
+**Pre-launch, 2026-11-29.** The engine-free suite passed 225/225. The branded baseline passed EditMode 225/225 and PlayMode 181/181. The focused ad suite passed 20/20 after the Android reward timeout change. Device QA is tracked in the private release package. For Sprint 04 evidence, see [DEVICE_QA.md](Monetization/DEVICE_QA.md) and [the current handoff](PRELAUNCH_MASTER_HANDOFF.md).
 
 The same NUnit test files run in two environments:
 
