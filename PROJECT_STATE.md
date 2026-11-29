@@ -1,5 +1,7 @@
 # PLOP! project state
 
+**Final Sprint 05.04 · closed-testing handoff · 2026-11-29.** The private package is in `/Volumes/PLOP_DEV/ReleasePackage/FinalSprint05_04/`. Revalidated the unchanged ads-disabled AAB and its Android Debug signature. The targeted regression passed 32 tests. The eligible publisher must verify the next unused code, upload certificate and Play record before closed-track setup. Website publisher inputs and deployment, tester participation and AdMob app approval remain unverified.
+
 **Final Sprint 05.02–05.03 · Android-first handoff · 2026-11-29.** The Android readiness package is in `/Volumes/PLOP_DEV/ReleasePackage/FinalSprint05_Android/`. Use its private dashboard, build manifest and QA report. The ads-disabled release artifacts are the audited `0eddb6e` project outputs. Google Play Console ready and AdMob account verified are owner-reported. The eligible publisher still needs to confirm the version, upload signing, closed track, publication disclosures and site origin. Commercial advertising stays off. The iOS export remains available for a future Apple team.
 
 **Final Sprint 05.01 · independent release audit · 2026-11-29.** Studio: **mun&chies studio**. Release code `0eddb6e` removes the Mock implementation and QA mode selectors from Release players. The earlier commit `e5f98b9` omits publisher identifiers from build logs.

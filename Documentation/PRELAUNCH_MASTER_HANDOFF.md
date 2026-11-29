@@ -1,5 +1,7 @@
 # PLOP! pre-launch handoff · mun&chies studio
 
+**Current Android closed-testing handoff (Sprint 05.04).** Start with `/Volumes/PLOP_DEV/ReleasePackage/FinalSprint05_04/GOOGLE_PLAY_SETUP_GUIDE.md` and the manifest in the same folder. The local AAB is debug signed. Track start and production access depend on eligible publisher verification. AdMob remains disabled and independent of the closed test.
+
 Baseline: `83fb125` on `sprint/04-monetization`, initially clean. Continued on `release/prelaunch-master-production` using Unity 6000.3.29f1. Product version 1.0.0, build 100. The startup scene is verified against the build pipeline. The studio credit appears in Settings independent of Privacy Choices. The literal brand uses lowercase and an ampersand. Use `munchies-studio` for new paths and slugs with restricted characters. Preserve the existing YouTube channel name.
 
 App identifier `com.plop.sleepypuzzle`, product name, save keys and storage settings are retained. Unity's internal company setting is retained to preserve compatibility with platform save paths. The credit uses the proper name verbatim in every locale.

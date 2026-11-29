@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-11-29 · Sprint 05.04 · Closed-testing handoff
+
+Rechecked bundle identity, signature and native packaging, passed 32 targeted tests, and prepared Play setup, website, store and tester materials. Production-ad routing still shares the rewarded unit. Documented a future private profile and kept the existing ads-disabled candidate.
+
 ## 2026-11-29 · Sprint 05.02–05.03 · Android-first readiness
 
 Checked the existing ads-disabled candidates against release hashes, inspected APKs derived from the AAB and exercised offline campaign, settings and Daily Puzzle on Android. Prepared the publisher handoff, Android listing, closed-testing program and website deployment inputs. See the QA report and build manifest for device and distribution status.
