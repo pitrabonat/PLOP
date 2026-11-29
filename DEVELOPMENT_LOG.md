@@ -1,5 +1,11 @@
 # Development log
 
+## 2026-11-29 · Sprint 05.01 · Independent release audit
+
+- Suppressed publisher identifier values in build logs and excluded developer mock ads from Release players.
+- Rebuilt the ads-disabled mobile candidates, reviewed the local studio site, and prepared seven publication short-form cuts without the old release-date cards.
+- Recorded the verification and publisher actions in `/Volumes/PLOP_DEV/ReleasePackage/FinalSprint05.01/`.
+
 ## 2026-11-28 · Pre-launch studio identity
 
 Used **mun&chies studio** for the Settings credit, privacy draft, trailer copy, and local launch infrastructure. See [the pre-launch handoff](Documentation/PRELAUNCH_MASTER_HANDOFF.md).

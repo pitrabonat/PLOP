@@ -1,5 +1,12 @@
 # PLOP! project state
 
+**Final Sprint 05.01 · independent release audit · 2026-11-29.** Studio: **mun&chies studio**. Release code `0eddb6e` removes the Mock implementation and QA mode selectors from Release players. The earlier commit `e5f98b9` omits publisher identifiers from build logs.
+
+- **Package:** `/Volumes/PLOP_DEV/ReleasePackage/FinalSprint05.01/`. Start with `Launch_Readiness.html` and `FINAL_RELEASE_AUDIT.md`. The build manifest identifies the ads-disabled APK, AAB, iOS Xcode export and unsigned device app.
+- **QA:** .NET 225/225, Unity EditMode 225/225, Unity PlayMode 182/182. The production campaign passed independent validation. The Android official-demo run granted 15 Dream Dust once and persisted it offline. See the QA report for release smoke results and device gaps.
+- **Website and campaign:** Exact studio brand checked at desktop and mobile widths. Clean public-review builds exclude the private trailer and are protected from indexing until the origin is approved. V2's final sleep shot has closed eyes. Seven dated short-form endings were removed from publication copies.
+- **Publication:** Eligible publisher verification, store signing, physical-device QA, privacy and support details and rights approval remain open. Commercial advertising remains compiled off.
+
 **Pre-launch · 2026-11-29.** The official brand is **mun&chies studio**. See [the current pre-launch handoff](Documentation/PRELAUNCH_MASTER_HANDOFF.md) for the Settings credit, local studio site, release package, and validation. The branded Android APKs and AAB were generated, the ads-disabled iOS Xcode export compiled unsigned, and both test platforms paid one 15-Dream-Dust reward in simulator or emulator. The patched Android retest retained the reward after relaunch. Signing, physical-device QA and publisher review are open. Earlier sprint records below are historical.
 
 **Final Sprint 04/06 · AdMob integration, monetization architecture, privacy and ad QA**
