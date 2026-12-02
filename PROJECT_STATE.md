@@ -1,5 +1,17 @@
 # PLOP! project state
 
+**Final release takeover (Claude Code) · 2026-12-02.** Read [the takeover handoff](Documentation/CLAUDE_TAKEOVER_FINAL_RELEASE_HANDOFF.md) first. The private package is `/Volumes/PLOP_DEV/ReleasePackage/ClaudeTakeover/`.
+- **Upload AAB:** `/Volumes/PLOP_DEV/Builds/ReleaseCandidate/FinalRelease/PLOP-1.0.0-upload-signed.aab`, sha256 `826a56d1…d349b`.
+  - Signed by the publisher with the upload key; jarsigner verified; bundletool validate passed.
+  - Version 1.0.0 (100), target 36, min 26; arm64 only, 16 KB aligned.
+  - Ads Disabled; no dev markers; Settings privacy link compiled in.
+- **Network test:** the release APK on an API 37 emulator sent and received 0 bytes in its own UID (start-up, play, Settings). Offline play works and saves load after the upgrade.
+- **Website:** https://munchies-studio.web.app is live and indexable. The owner-approved PLOP! policy is at `/privacy/plop/`, effective 2 December 2026. `app-ads.txt` stays 404.
+- **Open for the publisher:**
+  - confirm versionCode 100 is unused;
+  - choose the AD_ID declaration;
+  - complete Play Console forms, the Trader status, the upload and closed testing with real testers.
+
 **Final Sprint 05.04 · closed-testing handoff · 2026-11-29.** The private package is in `/Volumes/PLOP_DEV/ReleasePackage/FinalSprint05_04/`. Revalidated the unchanged ads-disabled AAB and its Android Debug signature. The targeted regression passed 32 tests. The eligible publisher must verify the next unused code, upload certificate and Play record before closed-track setup. Website publisher inputs and deployment, tester participation and AdMob app approval remain unverified.
 
 **Final Sprint 05.02–05.03 · Android-first handoff · 2026-11-29.** The Android readiness package is in `/Volumes/PLOP_DEV/ReleasePackage/FinalSprint05_Android/`. Use its private dashboard, build manifest and QA report. The ads-disabled release artifacts are the audited `0eddb6e` project outputs. Google Play Console ready and AdMob account verified are owner-reported. The eligible publisher still needs to confirm the version, upload signing, closed track, publication disclosures and site origin. Commercial advertising stays off. The iOS export remains available for a future Apple team.
@@ -349,3 +361,15 @@ Full design notes: [Characters and cosmetics](Documentation/CHARACTERS.md).
 ## Continue development
 
 Start with [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) and [ARCHITECTURE.md](ARCHITECTURE.md). Rebuild content with `Bench --production`, then `--deadlocks … 600000`. Never delete `PLOP_Pack_001_SlotHistory.json`.
+
+## Website deployment · Sprint 05.04.1
+
+Firebase Hosting Spark selected for local preparation. The official V2 web trailer, captions, support route, privacy route and root seller-file path passed local Hosting Emulator checks. Public hostname, owner authorization, approved policy, monitored support email and genuine seller record are pending. The personal portfolio domain is excluded.
+
+## Final Sprint 05.04.2
+
+Firebase munchies-studio (Spark): TLS verified, five public routes return 404. Play Console shows a trader-status task and no PLOP! row in the inspected app list. Same ads-disabled AAB digest; publisher upload signature still required. See Documentation/FINAL_SPRINT_05_04_2_HANDOFF.md.
+
+## Final Sprint 05.04.3
+
+Sprint 05.04.3: Firebase Spark onboarding; nine HTTPS routes return 404. No approved public contact/policy. Upload build path and independent Settings privacy link prepared; four PlayMode tests passed. Existing AAB verified Android Debug. Accepted upload certificate, code 100 and actual closed-track enrollment unverified. See Documentation/FINAL_SPRINT_05_04_3_HANDOFF.md.

@@ -144,6 +144,7 @@ Free hint used.	Aiuto gratis usato.
 Free hint saved for your next hint.	Aiuto gratis salvato per il prossimo aiuto.
 The board changed. Ask for a new hint.	Il tabellone è cambiato. Chiedi un nuovo aiuto.
 Privacy Choices	Scelte sulla privacy
+Privacy policy	Informativa sulla privacy
 Classic	Classico
 Bouncy	Saltellante
 Snoozy	Dormiglione

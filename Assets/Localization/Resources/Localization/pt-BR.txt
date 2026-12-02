@@ -144,6 +144,7 @@ Free hint used.	Dica grátis usada.
 Free hint saved for your next hint.	Dica grátis guardada para a próxima dica.
 The board changed. Ask for a new hint.	O tabuleiro mudou. Peça uma nova dica.
 Privacy Choices	Opções de privacidade
+Privacy policy	Política de privacidade
 Classic	Clássico
 Bouncy	Saltitante
 Snoozy	Soneca

@@ -142,6 +142,7 @@ Free hint used.
 Free hint saved for your next hint.
 The board changed. Ask for a new hint.
 Privacy Choices
+Privacy policy
 Classic
 Bouncy
 Snoozy

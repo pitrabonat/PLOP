@@ -179,6 +179,7 @@ ROWS = [
     ("Free hint saved for your next hint.", "Gratis-Tipp für deinen nächsten Tipp gespeichert.", "Безкоштовну підказку збережено для наступного разу.", "Бесплатная подсказка сохранена на следующий раз.", "Indice gratuit gardé pour ton prochain indice.", "Pista gratis guardada para tu próxima pista.", "Aiuto gratis salvato per il prossimo aiuto.", "Dica grátis guardada para a próxima dica."),
     ("The board changed. Ask for a new hint.", "Das Spielfeld hat sich geändert. Frag nach einem neuen Tipp.", "Поле змінилося. Попросіть нову підказку.", "Поле изменилось. Попросите новую подсказку.", "Le plateau a changé. Demande un nouvel indice.", "El tablero cambió. Pide una pista nueva.", "Il tabellone è cambiato. Chiedi un nuovo aiuto.", "O tabuleiro mudou. Peça uma nova dica."),
     ("Privacy Choices", "Datenschutzoptionen", "Налаштування конфіденційності", "Настройки конфиденциальности", "Choix de confidentialité", "Opciones de privacidad", "Scelte sulla privacy", "Opções de privacidade"),
+    ("Privacy policy", "Datenschutzerklärung", "Політика конфіденційності", "Политика конфиденциальности", "Politique de confidentialité", "Política de privacidad", "Informativa sulla privacy", "Política de privacidade"),
 ]
 
 COSMETICS = [  # en, de, uk, ru, fr, es, it, pt-BR

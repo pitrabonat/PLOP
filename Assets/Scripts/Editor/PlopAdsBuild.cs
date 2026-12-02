@@ -97,6 +97,27 @@ namespace Plop.EditorTools
             finally { EditorUserBuildSettings.buildAppBundle = false; }
         }
 
+        // Use after the publisher approves the policy and its public URL passes verification.
+        [MenuItem("PLOP/Build/Android Upload Bundle (Published Privacy Policy, Ads Disabled)")]
+        public static void BuildAndroidUploadBundle()
+        {
+            if (!PlayerSettings.Android.useCustomKeystore || string.IsNullOrWhiteSpace(PlayerSettings.Android.keyaliasName))
+                throw new InvalidOperationException("Select the publisher's upload keystore and alias in Android Publishing Settings.");
+
+            var output = Out("PLOP_ANDROID_AAB", "Upload", "PLOP-" + PlopBuild.ReleaseVersion + "-upload.aab");
+            if (File.Exists(output))
+                throw new IOException("Choose a fresh PLOP_ANDROID_AAB output path to preserve the previous signed artifact.");
+
+            ConfigureAdMobTestSettings();
+            bool previous = EditorUserBuildSettings.buildAppBundle;
+            try
+            {
+                EditorUserBuildSettings.buildAppBundle = true;
+                PlopBuild.Build(BuildTarget.Android, output, BuildOptions.None, new[] { "PLOP_PUBLISHED_PRIVACY_POLICY" });
+            }
+            finally { EditorUserBuildSettings.buildAppBundle = previous; }
+        }
+
         public static void BuildAllAndroid()
         {
             BuildAdsDisabledApk();

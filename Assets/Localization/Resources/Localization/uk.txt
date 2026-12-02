@@ -144,6 +144,7 @@ Free hint used.	Безкоштовну підказку використано.
 Free hint saved for your next hint.	Безкоштовну підказку збережено для наступного разу.
 The board changed. Ask for a new hint.	Поле змінилося. Попросіть нову підказку.
 Privacy Choices	Налаштування конфіденційності
+Privacy policy	Політика конфіденційності
 Classic	Класичний
 Bouncy	Стрибучий
 Snoozy	Сонько

@@ -78,3 +78,15 @@ describes the system boundaries and [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) rec
 - Localization: every player-facing string goes through `Loc` (`Loc.Set` for labels) and gets a row in
   `Tools/Localization/build_tables.py`. Translations stay marked unverified until a native speaker reviews them.
 
+- Release (Google Play, 2026-12-02):
+  - Ship builds come from `Plop.EditorTools.PlopReleaseCandidateBuild` (ads Disabled, release player,
+    `PLOP_PUBLISHED_PRIVACY_POLICY`). It signs with Unity's debug key only and refuses to overwrite an
+    existing artifact. The publisher re-signs the AAB outside Unity with
+    `ReleasePackage/ClaudeTakeover/sign_upload_aab.sh`, typing the password at the prompt.
+  - Never put a keystore, its password or `key.properties` in the project, Player Settings, logs or chat.
+    The upload keystore lives in `/Volumes/PLOP_DEV/Signing/` with a backup on the SanDisk; never overwrite it.
+  - Verify every candidate with `ReleasePackage/ClaudeTakeover/verify_aab.py` before handing it over.
+  - The website is a separate folder (`/Volumes/PLOP_DEV/munchies-studio/website`, Firebase Hosting site
+    `munchies-studio`, Spark plan). Change the policy text only with the publisher's approval and a new
+    effective date.
+  - Uploads, submissions, legal declarations, Blaze/billing and ad activation are the publisher's decisions.

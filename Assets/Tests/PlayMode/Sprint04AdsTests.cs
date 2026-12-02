@@ -426,6 +426,7 @@ namespace Plop.Tests.PlayMode
             Assert.IsTrue(Hud.PrivacyChoicesVisible);
             Hud.ShowSettings();
             yield return null;
+            Assert.IsTrue(FindButton(Loc.T("Privacy policy")).isActiveAndEnabled);
             FindButton(Loc.T("Privacy Choices")).onClick.Invoke();
             Assert.AreEqual(1, _mock.PrivacyFormsShown);
             Hud.CloseSettings();
@@ -434,6 +435,10 @@ namespace Plop.Tests.PlayMode
             _controller.ShowMenu();
             yield return null;
             Assert.IsFalse(Hud.PrivacyChoicesVisible);
+            Hud.ShowSettings();
+            yield return null;
+            Assert.IsTrue(FindButton(Loc.T("Privacy policy")).isActiveAndEnabled);
+            Hud.CloseSettings();
         }
 
         // ------------------------------------------------------------------ isolation

@@ -291,7 +291,26 @@ xcodebuild -project /Volumes/PLOP_DEV/Builds/iOS/PLOP-Xcode/Unity-iPhone.xcodepr
   -allowProvisioningUpdates -allowProvisioningDeviceRegistration DEVELOPMENT_TEAM=78P9NBFG37 CODE_SIGN_STYLE=Automatic build
 xcrun devicectl device install app --device <CoreDevice id> /Volumes/PLOP_DEV/Builds/iOS/DerivedData/Build/Products/Debug-iphoneos/PLOP.app
 ```
-Bundle id placeholder: `com.plop.sleepypuzzle` — change before publishing.
+Package `com.plop.sleepypuzzle` is final (Google Play release 1.0.0, versionCode 100).
+
+## Release build and signing (Google Play)
+```bash
+# Ads-disabled release APK + AAB with the published privacy link, debug-signed
+# -> /Volumes/PLOP_DEV/Builds/ReleaseCandidate/FinalRelease/ (refuses to overwrite; move old files away first)
+"$UNITY" -batchmode -nographics -quit -projectPath "$PROJ" -buildTarget Android \
+  -executeMethod Plop.EditorTools.PlopReleaseCandidateBuild.BuildBoth -logFile /Volumes/PLOP_DEV/Builds/Logs/rc.log
+# Publisher re-signs with the upload key (password typed at the prompt; never stored)
+zsh /Volumes/PLOP_DEV/ReleasePackage/ClaudeTakeover/sign_upload_aab.sh
+# Read-only verification: signature, manifest, ABIs, 16 KB alignment, dev markers, privacy URL
+python3 -I /Volumes/PLOP_DEV/ReleasePackage/ClaudeTakeover/verify_aab.py <bundle.aab>
+```
+- Upload key: `/Volumes/PLOP_DEV/Signing/plop-upload.jks`, alias `plop-upload`, cert SHA-256
+  `D4:84:EE:7F:91:26:65:9A:AE:E6:D4:03:45:82:7B:39:50:81:E8:11:4B:7C:F3:8E:A7:68:C5:6A:36:73:B3:FF`.
+  Backup: SanDisk `BACKUP (DO NOT DELETE)/PLOP signing key/`.
+- Website: `/Volumes/PLOP_DEV/munchies-studio/website` (not a Git repo). Build with
+  `python3 build.py --public --include-official-trailer --origin https://munchies-studio.web.app --privacy-file <approved.txt>`
+  and deploy with `/Volumes/PLOP_DEV/Tools/firebase-cli/node_modules/.bin/firebase deploy --only hosting --project munchies-studio`.
+  `app-ads.txt` stays absent (404) until a genuine AdMob seller record exists.
 
 ## Known constraints
 - macOS **Sequoia 15.8.3** + **Xcode 26.3** (iOS 26.2 SDK). Xcode 26.3 is the newest Xcode that runs on Sequoia (26.4+ needs Tahoe 26.2+). It is new enough for App Store uploads (Xcode 26+ required since April 2026).

@@ -144,6 +144,7 @@ Free hint used.	Бесплатная подсказка использована
 Free hint saved for your next hint.	Бесплатная подсказка сохранена на следующий раз.
 The board changed. Ask for a new hint.	Поле изменилось. Попросите новую подсказку.
 Privacy Choices	Настройки конфиденциальности
+Privacy policy	Политика конфиденциальности
 Classic	Классика
 Bouncy	Прыгучий
 Snoozy	Соня

@@ -85,3 +85,14 @@ crashlytics-build.properties
 /DotNet/**/TestResults/
 /Tools/**/bin/
 /Tools/**/obj/
+
+# Local publishing credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+.env
+.env.*
+key.properties

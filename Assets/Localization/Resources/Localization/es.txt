@@ -144,6 +144,7 @@ Free hint used.	Pista gratis usada.
 Free hint saved for your next hint.	Pista gratis guardada para tu próxima pista.
 The board changed. Ask for a new hint.	El tablero cambió. Pide una pista nueva.
 Privacy Choices	Opciones de privacidad
+Privacy policy	Política de privacidad
 Classic	Clásico
 Bouncy	Saltarín
 Snoozy	Dormilón

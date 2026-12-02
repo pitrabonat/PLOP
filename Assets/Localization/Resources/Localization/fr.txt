@@ -144,6 +144,7 @@ Free hint used.	Indice gratuit utilisé.
 Free hint saved for your next hint.	Indice gratuit gardé pour ton prochain indice.
 The board changed. Ask for a new hint.	Le plateau a changé. Demande un nouvel indice.
 Privacy Choices	Choix de confidentialité
+Privacy policy	Politique de confidentialité
 Classic	Classique
 Bouncy	Rebondissant
 Snoozy	Somnolent

@@ -16,8 +16,13 @@ namespace Plop.Presentation
 
         private const int AdOfferSlots = 3;
         private static readonly Vector2 AdOfferSize = new Vector2(760, 640);
-        private static readonly Vector2 SettingsBaseSize = new Vector2(840, 1342);
-        private static readonly Vector2 SettingsPrivacySize = new Vector2(840, 1454);
+        #if UNITY_EDITOR || PLOP_PUBLISHED_PRIVACY_POLICY
+        private const int PolicyRowHeight = 112;
+#else
+        private const int PolicyRowHeight = 0;
+#endif
+        private static readonly Vector2 SettingsBaseSize = new Vector2(840, 1342 + PolicyRowHeight);
+        private static readonly Vector2 SettingsPrivacySize = new Vector2(840, 1454 + PolicyRowHeight);
         private RectTransform _adOffer, _adOfferPanel;
         private Text _adOfferTitle, _adOfferMessage;
         private readonly Button[] _adOfferButtons = new Button[AdOfferSlots];
@@ -123,7 +128,17 @@ namespace Plop.Presentation
         /// <summary>Settings ▸ Privacy Choices: opens the consent SDK's own privacy options form.</summary>
         private void BuildPrivacyRow(RectTransform panel)
         {
-            _privacyRow = MakeButton(panel, "Privacy Choices", new Vector2(0, -1354), new Vector2(460, HudTheme.ModalButtonHeight),
+#if UNITY_EDITOR || PLOP_PUBLISHED_PRIVACY_POLICY
+            MakeButton(panel, "Privacy policy", new Vector2(0, -1354), new Vector2(640, HudTheme.ModalButtonHeight),
+                PlopPalette.Milk, () =>
+                {
+#if PLOP_PUBLISHED_PRIVACY_POLICY
+                    Application.OpenURL("https://munchies-studio.web.app/privacy/plop/");
+#endif
+                },
+                new Vector2(0.5f, 1f), fontSize: HudTheme.Control);
+#endif
+            _privacyRow = MakeButton(panel, "Privacy Choices", new Vector2(0, -1354 - PolicyRowHeight), new Vector2(460, HudTheme.ModalButtonHeight),
                 PlopPalette.Milk, () =>
                 {
                     ModalInteracted?.Invoke();
