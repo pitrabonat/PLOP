@@ -2,7 +2,7 @@
 //   Unity -batchmode -quit -projectPath <PLOP> -executeMethod Plop.EditorTools.PlopAdsBuild.ConfigureAdMobTestSettings
 //   ...PlopAdsBuild.BuildAdsDisabledApk | BuildTestAdsApk | BuildAdsDisabledBundle | ExportAdsIOSSimulator | BuildAllAndroid
 // Outputs under /Volumes/PLOP_DEV/Builds/FinalSprint/04_Monetization. No build entry can select production ads:
-// AdConfiguration.ProductionUnlocked is a compile-time false and the production ad unit IDs are empty.
+// Live ads are built only by PlopAdsReleaseBuild.BuildProductionAdsBundle (PLOP_ADS_PRODUCTION).
 using System;
 using System.IO;
 using System.Reflection;
@@ -45,6 +45,28 @@ namespace Plop.EditorTools
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();
             Debug.Log("[PLOP][Ads] AdMob app settings checked for Android and iOS.");
+        }
+
+        /// <summary>
+        /// Writes the publisher's real Android AdMob app ID into the plugin settings (the manifest's APPLICATION_ID).
+        /// Google's guidance is to use the real app ID together with test ad units while testing, so both the
+        /// closed-testing (test ads) and the store (live ads) builds use it. iOS keeps the sample ID: no iOS app exists.
+        /// </summary>
+        [MenuItem("PLOP/Ads/Configure AdMob Publisher Settings (Android)")]
+        public static void ConfigureAdMobPublisherSettings()
+        {
+            var type = Type.GetType(SettingsType);
+            if (type == null) throw new InvalidOperationException("Google Mobile Ads editor assembly not found.");
+            var load = type.GetMethod("LoadInstance", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+            var settings = (ScriptableObject)load.Invoke(null, null);
+            var so = new SerializedObject(settings);
+            so.FindProperty("adMobAndroidAppId").stringValue = Plop.Meta.Ads.AdUnitIds.PlopAndroidAppId;
+            SetIfEmptyOrSample(so, "adMobIOSAppId", SampleIosAppId);
+            so.FindProperty("userTrackingUsageDescription").stringValue = "";
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(settings);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[PLOP][Ads] AdMob Android app ID set to the publisher's app.");
         }
 
         static void SetIfEmptyOrSample(SerializedObject so, string field, string sample)

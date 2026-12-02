@@ -7,7 +7,7 @@ using Plop.Meta.Ads;
 namespace Plop.Tests
 {
     /// <summary>
-    /// Sprint 04 advertising rules that need no engine: configuration floors and the production lock, the interstitial
+    /// Sprint 04 advertising rules that need no engine: configuration floors and the production gate, the interstitial
     /// frequency policy, reward transactions (idempotency, caps, profile binding, hint entitlements), the mock service
     /// and the house-ad catalog. Runs in Unity EditMode and in the .NET suite.
     /// </summary>
@@ -47,27 +47,60 @@ namespace Plop.Tests
             Assert.DoesNotThrow(c.Validate);
             foreach (var id in new[] { c.ProductionAndroidAppId, c.ProductionIosAppId, c.ProductionAndroidInterstitial,
                          c.ProductionAndroidRewarded, c.ProductionIosInterstitial, c.ProductionIosRewarded })
-                Assert.AreEqual("", id, "no production ID may be committed in Sprint 04");
+                Assert.AreEqual("", id, "the default configuration carries no production ID");
+        }
+
+        static AdConfiguration AndroidProduction() => new AdConfiguration
+        {
+            Mode = AdMode.Production,
+            Audience = AudienceTreatment.GeneralAudience,
+            ProductionAndroidAppId = AdUnitIds.PlopAndroidAppId,
+            ProductionAndroidInterstitial = AdUnitIds.PlopAndroidInterstitial,
+            ProductionAndroidRewarded = AdUnitIds.PlopAndroidRewarded
+        };
+
+        [Test]
+        public void Config_ProductionRunsWithConfirmedAudienceAndThisPlatformsIds()
+        {
+            Assert.IsTrue(AdConfiguration.ProductionUnlocked);
+            var c = AndroidProduction();
+            Assert.AreEqual(AdMode.Production, c.EffectiveMode(out string reason), reason);
+            Assert.IsTrue(c.ServesAds);
         }
 
         [Test]
-        public void Config_ProductionIsLockedEvenWithIdsAndAudience()
+        public void Config_ProductionFallsBackWithoutAudienceOrIds()
         {
-            Assert.IsFalse(AdConfiguration.ProductionUnlocked);
-            var c = new AdConfiguration
-            {
-                Mode = AdMode.Production,
-                Audience = AudienceTreatment.GeneralAudience,
-                ProductionAndroidAppId = "ca-app-pub-1111111111111111~1111111111",
-                ProductionIosAppId = "ca-app-pub-1111111111111111~2222222222",
-                ProductionAndroidInterstitial = "ca-app-pub-1111111111111111/1",
-                ProductionAndroidRewarded = "ca-app-pub-1111111111111111/2",
-                ProductionIosInterstitial = "ca-app-pub-1111111111111111/3",
-                ProductionIosRewarded = "ca-app-pub-1111111111111111/4"
-            };
+            var c = AndroidProduction();
+            c.Audience = AudienceTreatment.Unconfirmed;
             Assert.AreEqual(AdMode.Disabled, c.EffectiveMode(out string reason));
-            StringAssert.Contains("locked", reason);
-            Assert.IsFalse(c.ServesAds);
+            StringAssert.Contains("audience", reason);
+
+            c = AndroidProduction();
+            c.ProductionAndroidRewarded = "";
+            Assert.AreEqual(AdMode.Disabled, c.EffectiveMode(out reason));
+            StringAssert.Contains("IDs", reason);
+
+            c = AndroidProduction();
+            c.ProductionAndroidInterstitial = AdUnitIds.TestAndroidInterstitial; // a Google test ID is never "production"
+            Assert.AreEqual(AdMode.Disabled, c.EffectiveMode());
+
+            c = AndroidProduction();
+            c.Ios = true; // no iOS AdMob app exists yet
+            Assert.AreEqual(AdMode.Disabled, c.EffectiveMode());
+        }
+
+        [Test]
+        public void Ids_PublisherIdsAreRealAndConsistent()
+        {
+            foreach (var id in new[] { AdUnitIds.PlopAndroidAppId, AdUnitIds.PlopAndroidInterstitial, AdUnitIds.PlopAndroidRewarded })
+            {
+                Assert.IsFalse(AdUnitIds.IsGoogleTestId(id), id);
+                StringAssert.StartsWith(AdUnitIds.PlopPublisher, id);
+            }
+            StringAssert.Contains("~", AdUnitIds.PlopAndroidAppId);
+            StringAssert.Contains("/", AdUnitIds.PlopAndroidInterstitial);
+            Assert.AreNotEqual(AdUnitIds.PlopAndroidInterstitial, AdUnitIds.PlopAndroidRewarded);
         }
 
         [Test]

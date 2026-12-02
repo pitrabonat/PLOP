@@ -31,10 +31,14 @@ namespace Plop.EditorTools
         public const string ReleaseBuildNumber = "100";
         const string RCRoot = BuildsRoot + "/ReleaseCandidate/" + ReleaseLabel;
 
+        /// <summary>Set by a build entry for one build (for example the 1.0.1 ads builds); null uses the constants.</summary>
+        public static string VersionNameOverride;
+        public static int? VersionCodeOverride;
+
         static void ApplyReleaseVersion()
         {
-            PlayerSettings.bundleVersion = ReleaseVersion;
-            PlayerSettings.Android.bundleVersionCode = ReleaseVersionCode;
+            PlayerSettings.bundleVersion = VersionNameOverride ?? ReleaseVersion;
+            PlayerSettings.Android.bundleVersionCode = VersionCodeOverride ?? ReleaseVersionCode;
             PlayerSettings.iOS.buildNumber = ReleaseBuildNumber;
             // Phase 12 startup: no engine splash (optional in Unity 6 on every plan); the game scene draws its own
             // background on the first frame.
